@@ -436,16 +436,17 @@ body {
   --hr-color: var(--gsd-border-default);
   --hr-thickness: 2px;
 
-  --table-background: transparent;
+  --table-background: var(--gsd-bg-canvas);
   --table-border-color: var(--gsd-border-default);
   --table-border-width: 1px;
-  --table-header-background: var(--gsd-bg-muted);
-  --table-header-background-hover: var(--gsd-bg-overlay);
+  --table-header-background: var(--gsd-bg-canvas);
+  --table-header-background-hover: var(--gsd-bg-muted);
   --table-header-border-color: var(--gsd-border-default);
   --table-header-color: var(--gsd-fg-bright);
   --table-header-weight: 600;
-  --table-row-background-hover: rgba(101, 108, 118, 0.10);
-  --table-row-alt-background: rgba(38, 44, 54, 0.55);
+  --table-row-background-hover: rgba(101, 108, 118, 0.14);
+  --table-row-alt-background: var(--gsd-bg-muted);
+  --table-row-alt-background-hover: var(--gsd-bg-overlay);
   --table-selection: var(--gsd-accent-muted-strong);
   --table-selection-border-color: var(--gsd-accent-fg);
 
@@ -975,22 +976,36 @@ body.theme-dark:not(.gsd-no-callout-github-alerts) .callout {
   color: var(--gsd-fg-muted);
 }
 
-/* Tables */
-.theme-dark .markdown-rendered table {
+/* Tables (GitHub Soft Dark Alternating Rows — Reading View & Live Preview) */
+.theme-dark .markdown-rendered table,
+.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget table {
   border-collapse: collapse;
-  border-radius: 6px;
+  background-color: var(--gsd-bg-canvas);
 }
 
-.theme-dark .markdown-rendered thead tr {
+.theme-dark .markdown-rendered thead tr,
+.theme-dark .markdown-rendered thead th,
+.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget thead tr,
+.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget thead th:not(.is-selected) {
+  background-color: var(--gsd-bg-canvas);
+}
+
+.theme-dark .markdown-rendered tbody tr:nth-child(2n + 1),
+.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget tbody tr:nth-child(2n + 1) {
+  background-color: var(--gsd-bg-canvas);
+}
+
+.theme-dark .markdown-rendered tbody tr:nth-child(2n),
+.theme-dark .markdown-rendered tbody tr:nth-child(2n) > td,
+.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget tbody tr:nth-child(2n),
+.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget tbody tr:nth-child(2n) > td:not(.is-selected) {
   background-color: var(--gsd-bg-muted);
 }
 
-.theme-dark .markdown-rendered tbody tr:nth-child(2n) {
-  background-color: var(--table-row-alt-background);
-}
-
 .theme-dark .markdown-rendered th,
-.theme-dark .markdown-rendered td {
+.theme-dark .markdown-rendered td,
+.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget th,
+.theme-dark .markdown-source-view.mod-cm6 .cm-table-widget td {
   border: 1px solid var(--gsd-border-default);
   padding: 7px 13px;
 }
